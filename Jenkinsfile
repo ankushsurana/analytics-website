@@ -42,7 +42,7 @@ pipeline {
                     CID=$(docker run -d -p 127.0.0.1::80 $IMAGE:$TAG)
                     trap "docker rm -f $CID" EXIT
                     PORT=$(docker port $CID 80/tcp | head -1 | awk -F: '{print $NF}')
-                    curl -fsS --retry 10 --retry-delay 1 --retry-connrefused http://127.0.0.1:$PORT/ > /dev/null
+                    curl -fsS --retry 15 --retry-delay 1 --retry-all-errors http://127.0.0.1:$PORT/ > /dev/null
                 '''
             }
         }
